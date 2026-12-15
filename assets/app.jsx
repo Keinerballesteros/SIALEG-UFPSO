@@ -18,6 +18,7 @@ import EntrevistaFormPage from "./pages/entrevistas/EntrevistaFormPage";
 import EntrevistaDetallePage from "./pages/entrevistas/EntrevistaDetallePage";
 import CasosPage from "./pages/casos/CasosPage";
 import CasoDetallePage from "./pages/casos/CasoDetallePage";
+import AudienciasPage from "./pages/audiencias/AudienciasPage";
 import Accesibilidad from "./components/Accesibilidad";
 import HorarioPage from "./pages/horario/HorarioPage";
 
@@ -32,6 +33,7 @@ const PAGINAS = [
     { modulo: "ENTREVISTAS", ruta: "/entrevistas/:rad/editar", componente: EntrevistaFormPage, accion: "agregar" },
     { modulo: "CASOS", ruta: "/casos", componente: CasosPage },
     { modulo: "CASOS", ruta: "/casos/:rad", componente: CasoDetallePage },
+    { modulo: "AUDIENCIAS", ruta: "/audiencias", componente: AudienciasPage },
     { modulo: "HORARIO", ruta: "/horario", componente: HorarioPage },
 ];
 
