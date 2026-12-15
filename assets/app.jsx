@@ -19,6 +19,8 @@ import EntrevistaDetallePage from "./pages/entrevistas/EntrevistaDetallePage";
 import CasosPage from "./pages/casos/CasosPage";
 import CasoDetallePage from "./pages/casos/CasoDetallePage";
 import AudienciasPage from "./pages/audiencias/AudienciasPage";
+import PersonalPage from "./pages/personal/PersonalPage";
+import { EstudiantesPage, ProfesoresPage } from "./pages/personal/EstudiantesPage";
 import Accesibilidad from "./components/Accesibilidad";
 import CalendarioPage from "./pages/calendario/CalendarioPage";
 import HorarioPage from "./pages/horario/HorarioPage";
@@ -38,6 +40,9 @@ const PAGINAS = [
     { modulo: "AUDIENCIAS", ruta: "/audiencias", componente: AudienciasPage },
     { modulo: "CALENDARIO", ruta: "/calendario", componente: CalendarioPage },
     { modulo: "HORARIO", ruta: "/horario", componente: HorarioPage },
+    { modulo: "PERSONAL", ruta: "/personal", componente: PersonalPage },
+    { modulo: "ESTUDIANTES", ruta: "/estudiantes", componente: EstudiantesPage },
+    { modulo: "PROFESORES", ruta: "/profesores", componente: ProfesoresPage },
     { modulo: "CONVENIO", ruta: "/convenio", componente: ConvenioPage },
     { modulo: "MICONVENIO", ruta: "/practica-externa", componente: PracticaExternaPage },
 ];
