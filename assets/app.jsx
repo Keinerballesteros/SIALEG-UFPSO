@@ -12,6 +12,7 @@ import PerfilPage from "./pages/perfil/PerfilPage";
 import { AvisosProvider } from "./components/Avisos";
 import { ConfirmarProvider } from "./components/Confirmar";
 import SolicitantesPage from "./pages/solicitantes/SolicitantesPage";
+import ConsultasPage from "./pages/consultas/ConsultasPage";
 import Accesibilidad from "./components/Accesibilidad";
 import HorarioPage from "./pages/horario/HorarioPage";
 
@@ -19,6 +20,7 @@ import HorarioPage from "./pages/horario/HorarioPage";
 const PAGINAS = [
     { modulo: "PERFIL", ruta: "/perfil", componente: PerfilPage },
     { modulo: "SOLICITANTES", ruta: "/solicitantes", componente: SolicitantesPage },
+    { modulo: "CONSULTAS", ruta: "/consultas", componente: ConsultasPage },
     { modulo: "HORARIO", ruta: "/horario", componente: HorarioPage },
 ];
 
