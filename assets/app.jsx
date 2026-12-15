@@ -11,18 +11,21 @@ import RequiereModulo from "./auth/RequiereModulo";
 import PerfilPage from "./pages/perfil/PerfilPage";
 import { AvisosProvider } from "./components/Avisos";
 import { ConfirmarProvider } from "./components/Confirmar";
+import SolicitantesPage from "./pages/solicitantes/SolicitantesPage";
 import Accesibilidad from "./components/Accesibilidad";
 import HorarioPage from "./pages/horario/HorarioPage";
 
 // "modulo" debe coincidir con MODU_ID de TVM_MODULO; el menú y los permisos vienen de ACCESO_MODULO
 const PAGINAS = [
     { modulo: "PERFIL", ruta: "/perfil", componente: PerfilPage },
+    { modulo: "SOLICITANTES", ruta: "/solicitantes", componente: SolicitantesPage },
     { modulo: "HORARIO", ruta: "/horario", componente: HorarioPage },
 ];
 
 function Inicio() {
     const { menu } = useAuth();
     // Lo primero que ve cada rol es su trabajo pendiente (no el perfil)
+    const prioridad = ["CASOS", "ENTREVISTAS", "SOLICITANTES", "ESTUDIANTES", "CONVENIO"];
     const destino = prioridad.map((m) => menu.find((x) => x.id === m)).find(Boolean) ?? menu[0];
     return <Navigate to={destino?.ruta ?? "/perfil"} replace />;
 }
