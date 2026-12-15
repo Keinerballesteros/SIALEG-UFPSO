@@ -1,0 +1,66 @@
+{% extends 'documentos/base.html.twig' %}
+{% import 'documentos/_macros.html.twig' as m %}
+{% block titulo %}Expediente {{ radicado }}{% endblock %}
+{% block contenido %}
+{% set T = m.tabla() %}{% set C = m.celda() %}{% set H = m.titulo() %}{% set L = m.etiqueta() %}
+{% set d = detalle %}
+
+{# Portada del expediente (cubre encabezado y pie de la primera página) #}
+<div class="portada">
+  <img src="{{ portada }}" alt="">
+  <div class="portada-texto">
+    <div style="font-size:15pt; font-weight:bold; color:#b3122a;">CONSULTORIO JURÍDICO Y CENTRO DE CONCILIACIÓN</div>
+    <div style="font-size:20pt; font-weight:bold; color:#000; margin-top:6px;">{{ radicado }}</div>
+    <div style="font-size:12pt; color:#333; margin-top:6px;">{{ d.solicitante.nombre }} · {{ d.caso.area }}</div>
+    <div style="font-size:10pt; color:#555; margin-top:4px;">Estado: {{ d.caso.estadoTexto }}</div>
+  </div>
+</div>
+
+{# Índice del expediente #}
+<table style="{{ T }}">
+  <tr><td colspan="2" style="{{ H }}">EXPEDIENTE DEL CASO {{ radicado }}</td></tr>
+  <tr><td style="{{ L }}">USUARIO(A)</td><td style="{{ C }}">{{ d.solicitante.nombre }} ({{ d.solicitante.tipoDocumento }} {{ d.solicitante.documento }})</td></tr>
+  <tr><td style="{{ L }}">ÁREA ACTUAL</td><td style="{{ C }}">{{ d.caso.area }}</td></tr>
+  <tr><td style="{{ L }}">PRACTICANTE / ASESOR</td><td style="{{ C }}">{{ d.asignacion.practicante ?? 'N/A' }} / {{ d.asignacion.asesor ?? 'N/A' }}</td></tr>
+  <tr><td style="{{ L }}">FECHA DE RADICACIÓN</td><td style="{{ C }}">{{ d.caso.fechaRegistro|date('d/m/Y') }}{{ d.caso.fechaCierre ? ' · Cierre: ' ~ d.caso.fechaCierre|date('d/m/Y') : '' }}</td></tr>
+</table>
+
+<table style="{{ T }}">
+  <tr><td colspan="4" style="{{ H }}">HISTORIAL DE ASIGNACIONES, TRANSFERENCIAS Y CAMBIOS DE ÁREA</td></tr>
+  {% for a in d.asignaciones|reverse %}
+    <tr><td style="{{ C }} width:15%;">{{ a.fecha|date('d/m/Y') }}</td><td style="{{ C }}">{{ a.motivo|replace({'_': ' '})|capitalize }}</td>
+        <td style="{{ C }}">{{ a.practicante }}</td><td style="{{ C }}">{{ a.asesor }}</td></tr>
+  {% endfor %}
+  {% for c in d.cambiosArea %}
+    <tr><td style="{{ C }}">{{ c.fecha|date('d/m/Y') }}</td><td colspan="3" style="{{ C }}">Cambio de área: {{ c.origen }} → {{ c.destino }}. {{ c.motivo }}</td></tr>
+  {% endfor %}
+</table>
+
+<table style="{{ T }}">
+  <tr><td colspan="4" style="{{ H }}">AUDIENCIAS Y CONCILIACIONES</td></tr>
+  {% for a in d.audiencias %}
+    <tr><td style="{{ C }} width:18%;">{{ a.fecha|date('d/m/Y h:i a') }}</td><td style="{{ C }}">{{ a.tipo }}</td><td style="{{ C }}">{{ a.estado|capitalize }}</td><td style="{{ C }}">{{ a.resultado|default(a.descripcion) }}</td></tr>
+  {% endfor %}
+  {% for c in d.conciliaciones %}
+    <tr><td style="{{ C }}">{{ c.fecha|date('d/m/Y h:i a') }}</td><td style="{{ C }}">Conciliación</td><td style="{{ C }}">{{ c.resultado|replace({'_': ' '})|capitalize }}</td><td style="{{ C }}">{{ c.descripcion }}</td></tr>
+  {% endfor %}
+  {% if d.audiencias is empty and d.conciliaciones is empty %}<tr><td colspan="4" style="{{ C }}">N/A</td></tr>{% endif %}
+</table>
+
+<table style="{{ T }}">
+  <tr><td colspan="4" style="{{ H }}">ANEXOS DEL EXPEDIENTE</td></tr>
+  {% for a in anexosLista %}
+    <tr><td style="{{ C }} width:6%;">{{ loop.index }}</td><td style="{{ C }}">{{ a.descripcion }}</td><td style="{{ C }} width:30%;">{{ a.nombre }}</td>
+        <td style="{{ C }} width:20%;">{{ a.incorporado ? 'Incluido al final' : 'Disponible en SIALEG' }}</td></tr>
+  {% else %}<tr><td colspan="4" style="{{ C }}">Sin anexos.</td></tr>{% endfor %}
+</table>
+<div class="salto"></div>
+
+{% include 'documentos/_entrevista.html.twig' with entrevistaDatos %}
+<div class="salto"></div>
+{% include 'documentos/_actuaciones.html.twig' with actuacionesDatos %}
+{% if cierreDatos %}
+  <div class="salto"></div>
+  {% include 'documentos/_cierre.html.twig' with cierreDatos %}
+{% endif %}
+{% endblock %}

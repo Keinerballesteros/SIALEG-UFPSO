@@ -1,3 +1,10 @@
+import { Tarjeta, TituloPagina, Vacio } from '../components/ui'
+
 export default function Pendiente({ titulo }) {
-  return <h2 className="text-2xl font-semibold">{titulo} (en construcción)</h2>
+  return (
+    <div className="w-full">
+      <TituloPagina titulo={titulo} />
+      <Tarjeta><Vacio icono="chart" titulo="Módulo en construcción" texto="Este módulo se habilitará próximamente." /></Tarjeta>
+    </div>
+  )
 }

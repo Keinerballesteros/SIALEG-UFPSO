@@ -4,3 +4,11 @@ doctrine_migrations:
         # as migrations classes should NOT be autoloaded
         'DoctrineMigrations': '%kernel.project_dir%/migrations'
     enable_profiler: false
+    # Oracle guarda los identificadores en MAYÚSCULAS; sin esto Doctrine no reconoce
+    # las migraciones ya ejecutadas y "migrations:status" muestra 0 ejecutadas.
+    storage:
+        table_storage:
+            table_name: 'DOCTRINE_MIGRATION_VERSIONS'
+            version_column_name: 'VERSION'
+            executed_at_column_name: 'EXECUTED_AT'
+            execution_time_column_name: 'EXECUTION_TIME'

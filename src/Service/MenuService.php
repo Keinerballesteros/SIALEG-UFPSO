@@ -8,15 +8,16 @@ final class MenuService
 {
     public function __construct(private Connection $db) {}
 
-    public function paraAcceso(string $acce): array
+    public function paraAcceso(string $acce, ?string $codigo = null): array
     {
         $rows = $this->db->fetchAllAssociative(
             "SELECT m.MODU_ID, m.MODU_DESCRIPCION, m.MODU_URL, m.MODU_ICONCARACTER, am.PERM_ID
                FROM ACCESO_MODULO am
                JOIN TVM_MODULO m ON m.MODU_ID = am.MODU_ID
               WHERE am.ACCE_ID = :a AND am.PERM_ID <> '0'
+                AND (m.MODU_ID <> 'MICONVENIO' OR EXISTS (SELECT 1 FROM PRACTICANTE p WHERE p.UECP_CODIGOUNI = :c AND p.PRAC_EXTERNO = 1))
               ORDER BY m.MODU_ORDEN",
-            ['a' => $acce]
+            ['a' => $acce, 'c' => $codigo]
         );
 
         return array_map(function ($r) {

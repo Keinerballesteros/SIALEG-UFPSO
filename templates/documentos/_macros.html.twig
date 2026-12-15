@@ -1,0 +1,21 @@
+{# Estilos en línea compartidos por los documentos #}
+{% macro tabla() %}width:100%; border-collapse:collapse; margin-bottom:6px;{% endmacro %}
+{% macro celda() %}border:1px solid #000000; padding:4px 6px; vertical-align:top;{% endmacro %}
+{% macro titulo() %}border:1px solid #000000; padding:4px 6px; background-color:#D9D9D9; font-weight:bold; text-align:center;{% endmacro %}
+{% macro etiqueta() %}border:1px solid #000000; padding:4px 6px; background-color:#F2F2F2; font-weight:bold; width:32%;{% endmacro %}
+
+{# Marca X en una opción #}
+{% macro x(cond) %}{% if cond %}( X ){% else %}(&#160;&#160;&#160;){% endif %}{% endmacro %}
+
+{# Valor o N/A #}
+{% macro v(valor) %}{% if valor is not null and valor != '' %}{{ valor|nl2br }}{% else %}N/A{% endif %}{% endmacro %}
+
+{# Bloque de firma con imagen #}
+{% macro firma(img, nombre, cargo, extra) %}
+  <p style="margin:4px 0 0 0;">
+    {% if img %}<img src="{{ img }}" width="170" height="60" alt="firma"><br>{% else %}<br><br><br>{% endif %}
+    <span>_________________________________</span><br>
+    <b>{{ nombre|default('') }}</b><br>
+    <span>{{ cargo }}</span>{% if extra %}<br><span>{{ extra }}</span>{% endif %}
+  </p>
+{% endmacro %}
