@@ -12,10 +12,12 @@ import PerfilPage from "./pages/perfil/PerfilPage";
 import { AvisosProvider } from "./components/Avisos";
 import { ConfirmarProvider } from "./components/Confirmar";
 import Accesibilidad from "./components/Accesibilidad";
+import HorarioPage from "./pages/horario/HorarioPage";
 
 // "modulo" debe coincidir con MODU_ID de TVM_MODULO; el menú y los permisos vienen de ACCESO_MODULO
 const PAGINAS = [
     { modulo: "PERFIL", ruta: "/perfil", componente: PerfilPage },
+    { modulo: "HORARIO", ruta: "/horario", componente: HorarioPage },
 ];
 
 function Inicio() {
