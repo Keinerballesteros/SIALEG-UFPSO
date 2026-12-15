@@ -2,6 +2,11 @@ import { useEffect, useState } from 'react'
 import { api } from '../../api/client'
 import { useAuth } from '../../auth/AuthContext'
 import logoUfpso from '../../images/logoufpso.png'
+import { Horario, HorarioSelector } from '../../components/Horario'
+import { useAvisos } from '../../components/Avisos'
+import { useConfirmar } from '../../components/Confirmar'
+import FirmaPad from '../../components/FirmaPad'
+import { Boton } from '../../components/ui'
 
 const ROJO = '#b3122a'   // rojo del título, como en tu diseño anterior
 
@@ -35,7 +40,7 @@ function Campo({ icono, etiqueta, valor }) {
 }
 
 export default function PerfilPage() {
-  const { puede } = useAuth()
+  const { puede, usuario } = useAuth()
   const [datos, setDatos] = useState(null)
   const [error, setError] = useState('')
 
@@ -53,7 +58,7 @@ export default function PerfilPage() {
   const mostrarCasos = puede('CASOS', 'ver')
 
   return (
-    <div className="max-w-6xl space-y-6">
+    <div className="w-full space-y-6">
       {/* Tarjeta superior */}
       <section className="bg-white rounded-xl shadow-sm p-6 flex items-center justify-between gap-4">
         <div className="flex items-center gap-6 min-w-0">
@@ -76,6 +81,7 @@ export default function PerfilPage() {
           <Campo icono={ICONOS.correo} etiqueta="Correo electrónico" valor={datos.email} />
           <Campo icono={ICONOS.codigo} etiqueta="Código" valor={datos.codigo} />
           <Campo icono={ICONOS.celular} etiqueta="Celular" valor={datos.celular} />
+          {datos.semestre && <Campo icono={ICONOS.codigo} etiqueta="Semestre" valor={datos.semestre} />}
         </section>
 
         {mostrarCasos && (
@@ -92,6 +98,116 @@ export default function PerfilPage() {
           </aside>
         )}
       </div>
+
+      {datos.horario && <MiHorario />}
+      {/* La secretaría no firma documentos del consultorio */}
+      {usuario?.acceso !== 'SEC' && <MiFirma />}
     </div>
+  )
+}
+
+/** El estudiante escoge su turno semanal en el consultorio (uno solo) entre los que abrió la dirección */
+function MiHorario() {
+  const avisos = useAvisos()
+  const [datos, setDatos] = useState(null)
+  const [valor, setValor] = useState(null)
+  const [editando, setEditando] = useState(false)
+  const [guardando, setGuardando] = useState(false)
+  const cargar = () => api('/api/perfil/horario').then(d => { setDatos(d); setValor(d.turno) }).catch(avisos.error)
+  useEffect(() => { cargar() }, [])  // eslint-disable-line react-hooks/exhaustive-deps
+
+  async function guardar() {
+    setGuardando(true)
+    try {
+      const r = await api('/api/perfil/horario', { method: 'PUT', body: { turno: valor } })
+      avisos.exito(r.mensaje)
+      setEditando(false)
+      await cargar()
+    } catch (e) {
+      avisos.error(e)
+      // Otro estudiante pudo tomar el último cupo: se actualizan los disponibles sin perder lo elegido
+      api('/api/perfil/horario').then(setDatos).catch(() => {})
+    } finally { setGuardando(false) }
+  }
+
+  if (!datos) return null
+  return (
+    <section className="bg-white rounded-xl shadow-sm p-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
+        <div>
+          <h2 className="text-xl font-bold" style={{ color: ROJO }}>Mi horario</h2>
+          <p className="text-sm text-gray-600">{datos.abierto
+            ? 'Escoge el turno en que asistirás al consultorio. Es un solo turno por semana.'
+            : 'La inscripción de horarios está cerrada. Si necesitas cambiar tu turno, pídeselo a la directora.'}</p>
+        </div>
+        {!editando && datos.abierto && <Boton variante={datos.horario.length ? 'secundario' : 'primario'} tamano="sm" icono="pen" onClick={() => setEditando(true)}>{datos.horario.length ? 'Cambiar horario' : 'Escoger horario'}</Boton>}
+      </div>
+      {editando ? (
+        <>
+          <HorarioSelector turnos={datos.turnos} valor={valor} alCambiar={setValor} />
+          <div className="flex justify-end gap-2 mt-4">
+            <Boton variante="secundario" onClick={() => { setValor(datos.turno); setEditando(false) }}>Cancelar</Boton>
+            <Boton icono="check" cargando={guardando} disabled={!valor || valor === datos.turno} onClick={guardar}>Guardar horario</Boton>
+          </div>
+        </>
+      ) : <Horario franjas={datos.horario} vacio="Todavía no has escogido tu horario." className="text-sm" />}
+    </section>
+  )
+}
+
+/** Firma guardada: se reutiliza al firmar entrevistas, actuaciones y cierres */
+function MiFirma() {
+  const avisos = useAvisos()
+  const confirmar = useConfirmar()
+  const [firma, setFirma] = useState(undefined)
+  const [nueva, setNueva] = useState(null)
+  const [guardando, setGuardando] = useState(false)
+
+  useEffect(() => { api('/api/perfil/firma').then(d => setFirma(d.firma)).catch(() => setFirma(null)) }, [])
+
+  async function guardar() {
+    setGuardando(true)
+    try {
+      const r = await api('/api/perfil/firma', { method: 'PUT', body: { firma: nueva } })
+      avisos.exito(r.mensaje)
+      setFirma(nueva)
+      setNueva(null)
+    } catch (e) { avisos.error(e) } finally { setGuardando(false) }
+  }
+
+  async function eliminar() {
+    if (!await confirmar({ titulo: '¿Eliminar tu firma guardada?', mensaje: 'Los documentos que ya firmaste no cambian. Para volver a firmar tendrás que registrar otra.' })) return
+    try {
+      const r = await api('/api/perfil/firma', { method: 'DELETE' })
+      avisos.exito(r.mensaje)
+      setNueva(null)
+      setFirma(null)
+    } catch (e) { avisos.error(e) }
+  }
+
+  if (firma === undefined) return null
+  return (
+    <section className="bg-white rounded-xl shadow-sm p-6">
+      <h2 className="text-xl font-bold mb-1" style={{ color: ROJO }}>Mi firma</h2>
+      <p className="text-sm text-gray-600 mb-4">Registra tu firma una vez con el mouse o el dedo y úsala al aprobar entrevistas, actuaciones y cierres.</p>
+      <div className="grid md:grid-cols-2 gap-6 items-start">
+        <div className="border border-gray-100 rounded-lg p-4 text-center">
+          <p className="text-xs text-gray-500 mb-2">Firma guardada</p>
+          {firma ? <img src={firma} alt="Mi firma" className="h-24 mx-auto object-contain" /> : <p className="text-sm text-gray-400 py-8">Aún no tienes una firma guardada.</p>}
+          {firma && <Boton variante="peligro" tamano="sm" icono="trash" className="mt-3" onClick={eliminar}>Eliminar</Boton>}
+        </div>
+        {/* Solo una firma a la vez: para registrar otra hay que eliminar la actual */}
+        {firma ? (
+          <div className="border-2 border-dashed border-gray-200 rounded-lg p-6 text-center text-sm text-gray-500 self-stretch flex items-center justify-center">
+            <p>Ya tienes una firma registrada. Para registrar otra, primero elimina la actual.</p>
+          </div>
+        ) : (
+          <div>
+            <FirmaPad etiqueta="Nueva firma" valor={nueva} alCambiar={setNueva} alto={150} />
+            {nueva && <Boton className="mt-3" icono="check" cargando={guardando} onClick={guardar}>Guardar firma</Boton>}
+          </div>
+        )}
+      </div>
+    </section>
   )
 }
