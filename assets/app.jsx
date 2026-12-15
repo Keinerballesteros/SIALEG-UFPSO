@@ -13,6 +13,9 @@ import { AvisosProvider } from "./components/Avisos";
 import { ConfirmarProvider } from "./components/Confirmar";
 import SolicitantesPage from "./pages/solicitantes/SolicitantesPage";
 import ConsultasPage from "./pages/consultas/ConsultasPage";
+import EntrevistasPage from "./pages/entrevistas/EntrevistasPage";
+import EntrevistaFormPage from "./pages/entrevistas/EntrevistaFormPage";
+import EntrevistaDetallePage from "./pages/entrevistas/EntrevistaDetallePage";
 import Accesibilidad from "./components/Accesibilidad";
 import HorarioPage from "./pages/horario/HorarioPage";
 
@@ -21,6 +24,10 @@ const PAGINAS = [
     { modulo: "PERFIL", ruta: "/perfil", componente: PerfilPage },
     { modulo: "SOLICITANTES", ruta: "/solicitantes", componente: SolicitantesPage },
     { modulo: "CONSULTAS", ruta: "/consultas", componente: ConsultasPage },
+    { modulo: "ENTREVISTAS", ruta: "/entrevistas", componente: EntrevistasPage },
+    { modulo: "ENTREVISTAS", ruta: "/entrevistas/nueva", componente: EntrevistaFormPage, accion: "agregar" },
+    { modulo: "ENTREVISTAS", ruta: "/entrevistas/:rad", componente: EntrevistaDetallePage },
+    { modulo: "ENTREVISTAS", ruta: "/entrevistas/:rad/editar", componente: EntrevistaFormPage, accion: "agregar" },
     { modulo: "HORARIO", ruta: "/horario", componente: HorarioPage },
 ];
 
