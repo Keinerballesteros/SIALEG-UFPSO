@@ -1,0 +1,152 @@
+{% import 'documentos/_macros.html.twig' as m %}
+{% set a = acta %}
+{% set T = m.tabla() %}{% set C = m.celda() %}{% set H = m.titulo() %}{% set L = m.etiqueta() %}
+
+{# ================= ACTA DE DERECHOS Y OBLIGACIONES ================= #}
+<table style="{{ T }}">
+  <tr><td style="{{ H }}">ACTA DE DERECHOS Y OBLIGACIONES Y TRATAMIENTO DE DATOS PERSONALES DEL USUARIO (A)<br>CONSULTORIO JURÍDICO Y CENTRO DE CONCILIACIÓN UFPSO</td></tr>
+  <tr><td class="acta-derechos" style="{{ C }} text-align:justify;">
+    <p>Yo, <b>{{ s.NOMBRE }}</b>, mayor de edad y vecino(a) de <b>{{ s.MUNI_NOMBRE|default('________') }}</b>, identificado(a) con {{ s.TIDO_NOMBRE|lower }} No. <b>{{ s.SOLI_NRODI }}</b>,
+    en mi calidad de USUARIO(A) que solicita los servicios de asesoría jurídica, representación judicial y/o audiencia de conciliación en el
+    <b>CONSULTORIO JURÍDICO Y CENTRO DE CONCILIACIÓN DE LA UNIVERSIDAD FRANCISCO DE PAULA SANTANDER SECCIONAL OCAÑA</b>, ME COMPROMETO Y OBLIGO
+    para con "EL CONSULTORIO" en los siguientes términos:</p>
+    <p>1. Suministrar información verídica y actualizada (dirección, correo electrónico y teléfono de contacto) y reportar cualquier cambio.
+    2. Aportar los documentos y pruebas requeridos dentro del plazo de cinco (5) días hábiles; la falta de entrega en este tiempo se entenderá como desistimiento.
+    3. Sufragar directa y oportunamente los gastos administrativos y procesales necesarios (autenticaciones, publicaciones, notificaciones y demás costos asociados).
+    4. Asistir puntualmente a las citas y diligencias programadas por el estudiante, el asesor o la Dirección del Consultorio, informando previamente cualquier inasistencia.
+    5. Mantener un trato respetuoso con estudiantes, asesores y personal administrativo.
+    6. Colaborar con la información y diligencias necesarias para el desarrollo del caso, incluidos los datos de la contraparte.
+    7. Comunicar de inmediato cualquier novedad o notificación que reciba sobre el caso.
+    8. Pagar las costas y agencias en derecho en caso de ser condenado(a) en el proceso judicial.
+    9. Mantener comunicación con el estudiante asignado dentro de los horarios hábiles y por los medios autorizados.</p>
+    <p><b>PARÁGRAFO:</b> Si como usuario demuestro desinterés por el trámite o incumplo cualquiera de las anteriores obligaciones, AUTORIZO que el caso pueda ser archivado
+    por el respectivo asesor y RENUNCIO a presentar posteriormente solicitudes basadas en los mismos hechos. Si pasados 15 días no respondo a una solicitud de información
+    o documentos, AUTORIZO el archivo del caso.</p>
+    <p>AUTORIZO Sí {{ m.x(a.ACRE_AUTDATOS == 'SI') }} No {{ m.x(a.ACRE_AUTDATOS == 'NO') }} al Consultorio Jurídico y Centro de Conciliación de la UFPSO Ocaña para que mis datos personales
+    y la información suministrada sean recolectados, almacenados, procesados y utilizados con fines estadísticos, académicos y administrativos, conforme a la Ley 1581 de 2012.</p>
+    <p>AUTORIZO Sí {{ m.x(a.ACRE_AUTUNIVERSIDAD == 'SI') }} No {{ m.x(a.ACRE_AUTUNIVERSIDAD == 'NO') }} a la Universidad Francisco de Paula Santander Ocaña para que la información obtenida
+    en la prestación del servicio sea almacenada y procesada en los ficheros y bases de datos de los que es responsable. Manifiesto que los datos suministrados son ciertos y exactos.</p>
+    <p>AUTORIZO Sí {{ m.x(a.ACRE_AUTCOMUNICACION == 'SI') }} No {{ m.x(a.ACRE_AUTCOMUNICACION == 'NO') }} al Consultorio para que me envíe información mediante correo electrónico,
+    mensajes de texto y/o voz. Así mismo, AUTORIZO Sí {{ m.x(a.ACRE_AUTINFOCASO == 'SI') }} No {{ m.x(a.ACRE_AUTINFOCASO == 'NO') }} que se me remita información relativa a mi caso
+    por cualquier medio (telefónico, correspondencia o correo electrónico).</p>
+    <p>Declaro que estoy imposibilitado(a) económicamente para pagar un abogado; que se me informó que los servicios del Consultorio son gratuitos y que ningún estudiante
+    o empleado está autorizado para exigir dinero o compensación alguna; y que los gastos del trámite (fotocopias, pólizas, notificaciones, publicaciones, peritazgos, etc.)
+    serán asumidos por mí como usuario(a).</p>
+    <p>En constancia, suscribo como usuario el presente documento el {{ fechaTexto }}.</p>
+  </td></tr>
+  <tr><td style="{{ H }}">APROBACIÓN DEL USUARIO (A)</td></tr>
+  <tr><td style="{{ C }}">
+    {{ m.firma(firmaSolicitante, s.NOMBRE, 'Firma del usuario(a)', s.TIDO_ID ~ ' No. ' ~ s.SOLI_NRODI ~ (s.MUNI_NOMBRE ? ' de ' ~ s.MUNI_NOMBRE : '')) }}
+  </td></tr>
+</table>
+
+<div style="page-break-after: always;" class="salto"></div>
+
+{# ================= ENTREVISTA AL USUARIO ================= #}
+<table style="{{ T }}">
+  <tr><td colspan="4" style="{{ H }}">CONSULTORIO JURÍDICO Y CENTRO DE CONCILIACIÓN UFPSO<br>ENTREVISTA AL USUARIO</td></tr>
+  <tr>
+    <td style="{{ L }} width:15%;">FECHA</td><td style="{{ C }}">{{ fecha|date('d/m/Y h:i a') }}</td>
+    <td style="{{ L }} width:20%;">RAD. INTERNO No.</td><td style="{{ C }}"><b>{{ radicado }}</b></td>
+  </tr>
+</table>
+
+<table style="{{ T }}">
+  <tr><td colspan="4" style="{{ H }}">I. PERFIL SOCIOECONÓMICO Y DATOS DEL USUARIO</td></tr>
+  <tr><td style="{{ L }}">NOMBRES Y APELLIDOS</td><td colspan="3" style="{{ C }}">{{ s.NOMBRE }}</td></tr>
+  <tr><td style="{{ L }}">NACIONALIDAD</td><td style="{{ C }}">{{ s.PAIS_ID == 'OTR' and s.SOLI_PAISOTRO ? s.SOLI_PAISOTRO : m.v(s.PAIS_NOMBRE) }}</td>
+      <td style="{{ L }}">DOCUMENTO</td><td style="{{ C }}">{{ s.TIDO_NOMBRE }} No. {{ s.SOLI_NRODI }}</td></tr>
+  <tr><td style="{{ L }}">LUGAR Y FECHA DE NACIMIENTO</td><td colspan="3" style="{{ C }}">{{ s.SOLI_LUGARNACIMIENTO|default('') }} {{ s.SOLI_FECHANACIMIENTO ? '- ' ~ s.SOLI_FECHANACIMIENTO|date('d/m/Y') : '' }}{% if s.EDAD is not null %} ({{ s.EDAD }} años){% endif %}</td></tr>
+  <tr><td style="{{ L }}">NÚMERO DE HIJOS</td><td style="{{ C }}">{{ m.v(s.SOLI_NROTOTALHIJOS) }}</td>
+      <td style="{{ L }}">HIJOS MENORES DE EDAD</td><td style="{{ C }}">{{ m.v(s.SOLI_NROHIJMENEDAD) }}</td></tr>
+  <tr><td style="{{ L }}">DIRECCIÓN</td><td style="{{ C }}">{{ m.v(s.SOLI_DIRECCION) }}{{ s.MUNI_NOMBRE ? ', ' ~ s.MUNI_NOMBRE : '' }}</td>
+      <td style="{{ L }}">TELÉFONO</td><td style="{{ C }}">{{ s.SOLI_CELULAR }}</td></tr>
+  <tr><td style="{{ L }}">OTRO CONTACTO: DIRECCIÓN</td><td style="{{ C }}">{{ m.v(s.SOLI_OTROCONTACTODIR) }}</td>
+      <td style="{{ L }}">TELÉFONO</td><td style="{{ C }}">{{ m.v(s.SOLI_OTROCONTACTOTEL) }}</td></tr>
+  <tr><td style="{{ L }}">CORREO ELECTRÓNICO</td><td style="{{ C }}">{{ m.v(s.SOLI_EMAIL) }}</td>
+      <td style="{{ L }}">ESTADO CIVIL</td><td style="{{ C }}">{{ m.v(s.ESCI_NOMBRE) }}</td></tr>
+  <tr><td style="{{ L }}">OCUPACIÓN</td><td colspan="3" style="{{ C }}">Empleado {{ m.x(s.OCUP_ID == 'EMP') }} Independiente {{ m.x(s.OCUP_ID == 'IND') }} Otro {{ m.x(s.OCUP_ID not in ['EMP', 'IND'] and s.OCUP_ID) }}
+      {% if s.OCUP_ID not in ['EMP', 'IND'] and s.OCUP_ID %} ¿Cuál? {{ s.OCUP_NOMBRE }}{{ s.SOLI_OCUPACIONOTRA ? ' - ' ~ s.SOLI_OCUPACIONOTRA : '' }}{% endif %}</td></tr>
+  <tr><td style="{{ L }}">ESTRATO</td><td style="{{ C }}">{{ m.v(s.COSO_NOMBRE) }}</td>
+      <td style="{{ L }}">GRUPO SISBÉN / INGRESOS</td><td style="{{ C }}">{{ s.SOLI_GRUPOSISBEN|default('N/A') }} / {{ s.SOLI_INGRESOS ? '$ ' ~ s.SOLI_INGRESOS|number_format(0, ',', '.') : 'N/A' }}</td></tr>
+  <tr><td style="{{ L }}">ESTUDIOS</td><td colspan="3" style="{{ C }}">Primaria {{ m.x(s.NIAC_ID == 'PRI') }} Secundaria {{ m.x(s.NIAC_ID == 'SEC') }} Universitaria {{ m.x(s.NIAC_ID == 'UNI') }}
+      Otro {{ m.x(s.NIAC_ID not in ['PRI', 'SEC', 'UNI'] and s.NIAC_ID) }}{% if s.NIAC_ID not in ['PRI', 'SEC', 'UNI'] and s.NIAC_ID %} ({{ s.NIAC_NOMBRE }}){% endif %}{{ s.SOLI_ESTUDIOSCUAL ? ' ¿Cuál? ' ~ s.SOLI_ESTUDIOSCUAL : '' }}</td></tr>
+  <tr><td style="{{ L }}">SEXO</td><td style="{{ C }}">Masculino {{ m.x(s.SEXO_ID == 'M') }} Femenino {{ m.x(s.SEXO_ID == 'F') }}{% if s.SEXO_ID == 'I' %} Intersexual ( X ){% endif %}</td>
+      <td style="{{ L }}">GÉNERO</td><td style="{{ C }}">{{ m.v(s.IDGE_NOMBRE) }}</td></tr>
+  <tr><td style="{{ L }}">ORIENTACIÓN SEXUAL</td><td style="{{ C }}">{{ s.ORSE_ID == 'OTR' and s.SOLI_ORIENTACIONOTRA ? 'Otra: ' ~ s.SOLI_ORIENTACIONOTRA : m.v(s.ORSE_NOMBRE) }}</td>
+      <td style="{{ L }}">GRUPO ÉTNICO</td><td style="{{ C }}">{{ m.v(s.GRET_NOMBRE) }}</td></tr>
+  <tr><td style="{{ L }}">¿TIENE ALGUNA DISCAPACIDAD?</td><td colspan="3" style="{{ C }}">
+      Sí {{ m.x(s.DISCAPACIDADES|length > 0) }} No {{ m.x(s.DISCAPACIDADES|length == 0) }} &#160;
+      Física {{ m.x('FIS' in s.DISCAPACIDADES) }} Auditiva {{ m.x('AUD' in s.DISCAPACIDADES) }} Psicosocial {{ m.x('PSI' in s.DISCAPACIDADES) }}
+      Visual {{ m.x('VIS' in s.DISCAPACIDADES) }} Intelectual {{ m.x('INT' in s.DISCAPACIDADES) }} Sensorial {{ m.x('SEN' in s.DISCAPACIDADES) }}
+      {{ s.SOLI_DISCMULTIPLE ? ' Múltiple: ' ~ s.SOLI_DISCMULTIPLE : '' }}</td></tr>
+  <tr><td style="{{ L }}">POBLACIONES</td><td colspan="3" style="{{ C }}">
+      Cabeza de hogar {{ m.x(s.SOLI_CABEZAHOGAR == 'SI') }} &#160; Condición de discapacidad {{ m.x('DIS' in s.POBLACIONES) }} &#160; Migrante {{ m.x('MIG' in s.POBLACIONES) }} &#160;
+      Víctima del conflicto armado {{ m.x('VCA' in s.POBLACIONES) }}<br>Indígena, afrodescendiente, ROM {{ m.x('ETN' in s.POBLACIONES) }} &#160;
+      Adulta mayor {{ m.x('AMY' in s.POBLACIONES) }} &#160; En gestación o lactancia {{ m.x('GES' in s.POBLACIONES) }}</td></tr>
+  <tr><td style="{{ L }}">VÍCTIMA DE CONFLICTO ARMADO</td><td colspan="3" style="{{ C }}">
+      Sí {{ m.x(s.SOLI_VICTIMACONFLICTO == 'SI') }} No {{ m.x(s.SOLI_VICTIMACONFLICTO == 'NO') }} &#160; ¿Registrado en el RUV? Sí {{ m.x(s.SOLI_REGISTRADORUV == 'SI') }} No {{ m.x(s.SOLI_REGISTRADORUV == 'NO') }}
+      {{ s.SOLI_HECHOVICTIMIZANTE ? ' Hecho victimizante: ' ~ s.SOLI_HECHOVICTIMIZANTE : '' }}</td></tr>
+  <tr><td style="{{ L }}">VÍCTIMA DE VIOLENCIA DE GÉNERO</td><td colspan="3" style="{{ C }}">
+      Sí {{ m.x(s.SOLI_VICTIMAVBG == 'SI') }} No {{ m.x(s.SOLI_VICTIMAVBG == 'NO') }}{{ s.SOLI_TIPOVIOLENCIA ? ' Tipo de violencia: ' ~ s.SOLI_TIPOVIOLENCIA : '' }}</td></tr>
+</table>
+
+<table style="{{ T }}">
+  <tr><td colspan="2" style="{{ H }}">II. ENTREVISTA PARA CASOS DE VIOLENCIA DE GÉNERO (VBG)</td></tr>
+  {% if a.ACRE_ESVBG == 'SI' %}
+    {% for p in [
+      ['Relate los hechos motivo de consulta', vbg.ENVB_HECHOS ?? null], ['¿Cuándo ocurrió el hecho más reciente? (fecha aproximada)', vbg.ENVB_FECHAHECHO ?? null],
+      ['¿Es la primera vez que sufre este tipo de violencia?', vbg.ENVB_PRIMERAVEZ ?? null], ['¿Con qué frecuencia ocurre?', vbg.ENVB_FRECUENCIA ?? null],
+      ['¿El agresor sigue teniendo contacto con usted o acceso a su vivienda o lugar de empleo?', vbg.ENVB_CONTACTOAGRESOR ?? null],
+      ['¿Conoce la identidad del agresor? Datos de identidad y contacto', vbg.ENVB_IDENTIDADAGRESOR ?? null],
+      ['¿Cuál es su relación con el agresor?', vbg.ENVB_RELACIONAGRESOR ?? null], ['¿Vive o ha vivido con el agresor?', vbg.ENVB_VIVECONAGRESOR ?? null],
+      ['¿El agresor tiene antecedentes de violencia?', vbg.ENVB_ANTECEDENTES ?? null],
+      ['¿Ha denunciado previamente esta situación? (policía, fiscalía, defensoría, comisaría...)', vbg.ENVB_DENUNCIA ?? null],
+      ['¿Está recibiendo acompañamiento psicológico o legal?', vbg.ENVB_ACOMPANAMIENTO ?? null], ['¿Requiere atención médica inmediata?', vbg.ENVB_ATENCIONMEDICA ?? null],
+      ['¿Cuenta con una red de apoyo? Especifique cuál', vbg.ENVB_REDAPOYO ?? null]
+    ] %}
+      <tr><td style="{{ L }} width:45%;">{{ p[0] }}</td><td style="{{ C }}">{{ m.v(p[1]) }}</td></tr>
+    {% endfor %}
+  {% else %}
+    <tr><td colspan="2" style="{{ C }}">N/A — No corresponde a un caso de violencia basada en género.</td></tr>
+  {% endif %}
+</table>
+
+<table style="{{ T }}">
+  <tr><td style="{{ H }}">III. ORIENTACIÓN DADA POR EL ESTUDIANTE</td></tr>
+  <tr><td style="{{ C }}">{{ m.v(a.ACRE_ORIENTACION) }}</td></tr>
+  <tr><td style="{{ H }}">IV. HECHOS, PRETENSIONES Y CUANTÍA DEL CASO O CONSULTA</td></tr>
+  <tr><td style="{{ C }} text-align:justify;"><b>Hechos:</b><br>{{ m.v(a.CASO_HECHOS) }}</td></tr>
+  <tr><td style="{{ C }} text-align:justify;"><b>Pretensiones:</b><br>{{ m.v(a.CASO_PRETENSIONES) }}</td></tr>
+  <tr><td style="{{ C }}"><b>Cuantía:</b> {{ a.CASO_CUANTIA ? '$ ' ~ a.CASO_CUANTIA|number_format(0, ',', '.') : 'N/A' }} &#160;&#160; <b>Área:</b> {{ a.AREA_NOMBRE }}</td></tr>
+  <tr><td style="{{ C }}"><b>Contraparte:</b>
+    {% for c in contrapartes %}<br>• {{ c.nombre }} ({{ c.tipo == 'PERSONA' ? 'Persona' : 'Entidad' }}){{ c.documento ? ' - ' ~ c.tipoDocumento ~ ' ' ~ c.documento : '' }}{{ c.direccion ? ' - ' ~ c.direccion : '' }}{{ c.celular ? ' - Tel. ' ~ c.celular : '' }}
+      {% for r in c.representantes %}<br>&#160;&#160;&#160;{{ r.tipo }}: {{ r.nombre }}{% endfor %}
+    {% else %} N/A{% endfor %}</td></tr>
+  <tr><td style="{{ H }}">V. PROBLEMA JURÍDICO</td></tr>
+  <tr><td style="{{ C }} text-align:justify;">{{ m.v(a.CASO_PROBLEMAJURI) }}</td></tr>
+  <tr><td style="{{ H }}">VI. CONCEPTO DEL ESTUDIANTE</td></tr>
+  <tr><td style="{{ C }} text-align:justify;">{{ m.v(a.CASO_CONCEPTOPRAC) }}</td></tr>
+  <tr><td style="{{ H }}">VII. REQUISITO DE PROCEDIBILIDAD</td></tr>
+  <tr><td style="{{ C }}">1. LA LEY EXIGE ESTE REQUISITO: Sí {{ m.x(a.CASO_REQPROCEDIBILIDAD == 'SI') }} No {{ m.x(a.CASO_REQPROCEDIBILIDAD == 'NO') }}<br>
+      2. ES POSIBLE CONCILIAR EL CASO: Sí {{ m.x(a.CASO_CONCILIABLE == 'SI') }} No {{ m.x(a.CASO_CONCILIABLE == 'NO') }}</td></tr>
+  <tr><td style="{{ H }}">VIII. PRUEBAS, ANEXOS Y/O DOCUMENTOS APORTADOS Y REQUERIDOS</td></tr>
+  <tr><td style="{{ C }}">{% for p in pruebas %}{{ loop.index }}. {{ p }}<br>{% else %}N/A{% endfor %}</td></tr>
+</table>
+
+<table style="{{ T }}">
+  <tr><td colspan="2" style="{{ H }}">IX. CONSTANCIA DE RECEPCIÓN DE LA ENTREVISTA Y SUSCRIPCIÓN DE LA MISMA<br>AUTORIZACIÓN DE DATOS PERSONALES</td></tr>
+  <tr><td colspan="2" style="{{ C }} text-align:justify;">Yo, <b>{{ s.NOMBRE }}</b>, autorizo a la Universidad Francisco de Paula Santander seccional Ocaña a realizar el tratamiento
+    de mis datos personales incorporados en el presente formulario, conforme al artículo 15 de la Constitución Política, las leyes estatutarias 1266 de 2008 y 1581 de 2012
+    y sus decretos reglamentarios. Los datos personales y/o sensibles suministrados serán utilizados con fines de caracterización para determinar si soy beneficiario(a)
+    del servicio de representación judicial conforme a la Ley 2113 de 2021.</td></tr>
+  <tr>
+    <td style="{{ C }} width:50%;">{{ m.firma(firmaSolicitante, s.NOMBRE, 'Usuario(a)', 'C.C. No. ' ~ s.SOLI_NRODI) }}</td>
+    <td style="{{ C }}">{{ m.firma(firmaPracticante, a.PRAC_NOMBRE, 'Estudiante y/o practicante', 'Código: ' ~ a.PRAC_CODIGO ~ ' · Semestre: ' ~ a.PRAC_SEMESTRE ~ ' · C.C. ' ~ a.PRAC_DOC) }}</td>
+  </tr>
+  <tr><td colspan="2" style="{{ H }}">X. APROBACIÓN ASESOR Y DIRECTOR(A)</td></tr>
+  <tr>
+    <td style="{{ C }}"><b>ASESOR ÁREA:</b> {{ a.AREA_NOMBRE }}<br>{{ m.firma(asesor.firma ?? null, asesor.nombre ?? 'Pendiente de aprobación', 'Asesor(a) del área', '') }}</td>
+    <td style="{{ C }}"><b>DIRECTOR(A) DEL CONSULTORIO</b><br>{{ m.firma(director.firma ?? null, director.nombre ?? 'Pendiente de aprobación', 'Director(a)', '') }}</td>
+  </tr>
+</table>

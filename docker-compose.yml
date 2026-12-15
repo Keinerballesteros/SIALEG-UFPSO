@@ -8,12 +8,36 @@ services:
       - "8000:8000"
     environment:
       DB_HOST: host.docker.internal
+      # Por defecto los correos llegan a Mailpit (http://localhost:8025).
+      # Para enviarlos por Gmail define SIALEG_MAILER_DSN en tu .env, por ejemplo:
+      #   SIALEG_MAILER_DSN=gmail://tu_correo%40gmail.com:CLAVE_DE_APLICACION@default
+      MAILER_DSN: ${SIALEG_MAILER_DSN:-smtp://mailer:1025}
     extra_hosts:
       - "host.docker.internal:host-gateway"
     volumes:
       - .:/var/www/app
       - vendor:/var/www/app/vendor
       - var_data:/var/www/app/var
+    depends_on:
+      - mailer
+
+  # Revisa cada 15 minutos las audiencias próximas y envía los recordatorios
+  scheduler:
+    build: .
+    container_name: sialeg_scheduler
+    working_dir: /var/www/app
+    command: sh -c "sleep 60; while true; do php bin/console app:recordatorios-audiencias; sleep 900; done"
+    environment:
+      DB_HOST: host.docker.internal
+      MAILER_DSN: ${SIALEG_MAILER_DSN:-smtp://mailer:1025}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - .:/var/www/app
+      - vendor:/var/www/app/vendor
+      - var_data:/var/www/app/var
+    depends_on:
+      - app
 
   node:
     image: node:22-bookworm-slim
@@ -25,6 +49,16 @@ services:
     volumes:
       - .:/app
       - node_modules:/app/node_modules
+
+  # Bandeja de correo para desarrollo: http://localhost:8025
+  mailer:
+    image: axllent/mailpit
+    container_name: sialeg_mailpit
+    ports:
+      - "8025:8025"
+    environment:
+      MP_SMTP_AUTH_ACCEPT_ANY: 1
+      MP_SMTP_AUTH_ALLOW_INSECURE: 1
 
 volumes:
   vendor:

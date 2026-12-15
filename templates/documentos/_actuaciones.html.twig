@@ -1,0 +1,29 @@
+{% import 'documentos/_macros.html.twig' as m %}
+{% set T = m.tabla() %}{% set C = m.celda() %}{% set H = m.titulo() %}{% set L = m.etiqueta() %}
+<table style="{{ T }}">
+  <tr><td style="{{ L }}">TIPO DE PROCESO</td><td style="{{ C }}">{{ tipoProceso }}</td></tr>
+  <tr><td style="{{ L }}">RADICADO INTERNO</td><td style="{{ C }}"><b>{{ radicado }}</b></td></tr>
+  <tr><td style="{{ L }}">RADICADO PROCESO</td><td style="{{ C }}">{{ radicadoProceso }}</td></tr>
+  <tr><td style="{{ L }}">DESPACHO JUDICIAL</td><td style="{{ C }}">{{ despacho }}</td></tr>
+  <tr><td style="{{ L }}">USUARIO</td><td style="{{ C }}">{{ usuario }}</td></tr>
+  <tr><td style="{{ L }}">CONTRAPARTE</td><td style="{{ C }}">{{ contraparte }}</td></tr>
+  <tr><td style="{{ L }}">PRACTICANTE / ASESOR</td><td style="{{ C }}">{{ practicante|default('N/A') }} / {{ asesor|default('N/A') }}</td></tr>
+</table>
+<p style="text-align:center; font-weight:bold; font-size:11pt; margin:8px 0 4px 0;">CONTROL DE ACTUACIONES</p>
+<table style="{{ T }}">
+  <tr><td colspan="4" style="{{ H }}">SEGUIMIENTO CONSULTAS, ACCIONES Y ETAPAS DEL PROCESO</td></tr>
+  <tr>
+    <td style="{{ H }} width:13%;">FECHA</td><td style="{{ H }} width:35%;">ACTUACIÓN ESTUDIANTE</td>
+    <td style="{{ H }} width:32%;">CONCEPTO ASESOR ÁREA</td><td style="{{ H }} width:20%;">FIRMA ASESOR</td>
+  </tr>
+  {% for f in filas %}
+    <tr>
+      <td style="{{ C }}">{{ f.fecha }}</td>
+      <td style="{{ C }}">{{ f.actuacion|nl2br }}</td>
+      <td style="{{ C }}">{% if f.concepto %}{{ f.concepto|nl2br }}{% else %}<i>Pendiente de revisión</i>{% endif %}</td>
+      <td style="{{ C }} text-align:center;">{% if f.firma and f.estado == 'APROBADA' %}<img src="{{ f.firma }}" width="110" height="40" alt="firma"><br>{% endif %}{{ f.estado == 'APROBADA' ? f.asesor : '' }}</td>
+    </tr>
+  {% else %}
+    <tr><td colspan="4" style="{{ C }} text-align:center;">Sin actuaciones registradas.</td></tr>
+  {% endfor %}
+</table>

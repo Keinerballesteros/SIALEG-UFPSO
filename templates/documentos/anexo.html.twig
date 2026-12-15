@@ -1,0 +1,17 @@
+{% extends 'documentos/base.html.twig' %}
+{% import 'documentos/_macros.html.twig' as m %}
+{% block titulo %}Anexo {{ numero }}{% endblock %}
+{% block contenido %}
+{% set T = m.tabla() %}{% set C = m.celda() %}{% set H = m.titulo() %}{% set L = m.etiqueta() %}
+<table style="{{ T }}">
+  <tr><td colspan="2" style="{{ H }}">ANEXO {{ numero }}</td></tr>
+  <tr><td style="{{ L }}">DESCRIPCIÓN</td><td style="{{ C }}">{{ anexo.descripcion }}</td></tr>
+  <tr><td style="{{ L }}">ARCHIVO</td><td style="{{ C }}">{{ anexo.nombre }}</td></tr>
+  <tr><td style="{{ L }}">FECHA</td><td style="{{ C }}">{{ anexo.fecha|date('d/m/Y h:i a') }}{{ anexo.subidoPor ? ' · ' ~ anexo.subidoPor : '' }}</td></tr>
+</table>
+{% if imagen %}
+  <p style="text-align:center; margin-top:8px;"><img src="{{ imagen }}" style="width:{{ ancho }}cm; height:{{ alto }}cm;" alt=""></p>
+{% else %}
+  <p style="text-align:center; color:#555; margin-top:20px;">El contenido del anexo está en las páginas siguientes.</p>
+{% endif %}
+{% endblock %}

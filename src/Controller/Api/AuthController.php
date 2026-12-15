@@ -36,8 +36,9 @@ class AuthController extends AbstractController
                 'nombre'    => $user->nombre,
                 'acceso'    => $user->acceso,
                 'tipo'      => $user->tipo,
+                'codigo'    => $user->codigoUni,
             ],
-            'menu' => $this->menu->paraAcceso($user->acceso),
+            'menu' => $this->menu->paraAcceso($user->acceso, $user->codigoUni),
         ]);
     }
 }
