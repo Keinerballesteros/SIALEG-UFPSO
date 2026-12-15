@@ -1,0 +1,34 @@
+{% extends 'documentos/base.html.twig' %}
+{% import 'documentos/_macros.html.twig' as m %}
+{% block titulo %}Acta de transferencia {{ radicado }}{% endblock %}
+{% block contenido %}
+{% set T = m.tabla() %}{% set C = m.celda() %}{% set H = m.titulo() %}{% set L = m.etiqueta() %}
+<table style="{{ T }}">
+  <tr><td colspan="2" style="{{ H }}">CONSULTORIO JURÍDICO Y CENTRO DE CONCILIACIÓN UFPSO<br>ACTA DE TRANSFERENCIA DE CASO</td></tr>
+  <tr><td style="{{ L }}">FECHA</td><td style="{{ C }}">{{ fecha }}</td></tr>
+  {% if t.TIPO_TEXTO %}<tr><td style="{{ L }}">TIPO DE TRANSFERENCIA</td><td style="{{ C }}">{{ t.TIPO_TEXTO }}</td></tr>{% endif %}
+  <tr><td style="{{ L }}">RADICADO INTERNO</td><td style="{{ C }}"><b>{{ radicado }}</b></td></tr>
+  <tr><td style="{{ L }}">ÁREA</td><td style="{{ C }}">{{ area }}</td></tr>
+  <tr><td style="{{ L }}">USUARIO(A)</td><td style="{{ C }}">{{ usuario }} (C.C. {{ documento }})</td></tr>
+  <tr><td style="{{ L }}">CONTRAPARTE</td><td style="{{ C }}">{{ contraparte }}</td></tr>
+  <tr><td style="{{ L }}">RADICADO / DESPACHO</td><td style="{{ C }}">{{ radicadoProceso }} / {{ despacho }}</td></tr>
+</table>
+<table style="{{ T }}">
+  <tr><td style="{{ C }} text-align:justify;">
+    El {{ fechaTexto }}, la Dirección del Consultorio Jurídico y Centro de Conciliación de la UFPSO deja constancia de la transferencia del caso
+    <b>{{ radicado }}</b>, que venía siendo tramitado por el (la) practicante <b>{{ t.ORIGEN }}</b> (código {{ t.ORIGEN_COD }}), al (la) practicante
+    <b>{{ t.DESTINO }}</b> (código {{ t.DESTINO_COD }}), quien asume a partir de la fecha la gestión del caso y la custodia del expediente.
+  </td></tr>
+  <tr><td style="{{ H }}">ESTADO DEL EXPEDIENTE AL MOMENTO DE LA TRANSFERENCIA</td></tr>
+  <tr><td style="{{ C }}">Actuaciones registradas: {{ resumen.ACTUACIONES }} &#160;·&#160; Audiencias programadas pendientes: {{ resumen.AUDIENCIAS }} &#160;·&#160; Anexos en el expediente: {{ resumen.ANEXOS }}</td></tr>
+  <tr><td style="{{ H }}">OBSERVACIONES</td></tr>
+  <tr><td style="{{ C }} text-align:justify;">{{ t.ACTC_OBSERVACIONES|nl2br }}</td></tr>
+</table>
+<table style="{{ T }}">
+  <tr>
+    <td style="{{ C }} width:33%;">{{ m.firma(null, t.ORIGEN, 'Practicante que entrega', '') }}</td>
+    <td style="{{ C }} width:33%;">{{ m.firma(null, t.DESTINO, 'Practicante que recibe', '') }}</td>
+    <td style="{{ C }}">{{ m.firma(null, t.DIRECTOR, 'Director(a) del Consultorio', '') }}</td>
+  </tr>
+</table>
+{% endblock %}
