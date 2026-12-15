@@ -21,6 +21,7 @@ import CasoDetallePage from "./pages/casos/CasoDetallePage";
 import AudienciasPage from "./pages/audiencias/AudienciasPage";
 import Accesibilidad from "./components/Accesibilidad";
 import HorarioPage from "./pages/horario/HorarioPage";
+import ConvenioPage, { PracticaExternaPage } from "./pages/convenio/ConvenioPage";
 
 // "modulo" debe coincidir con MODU_ID de TVM_MODULO; el menú y los permisos vienen de ACCESO_MODULO
 const PAGINAS = [
@@ -35,6 +36,8 @@ const PAGINAS = [
     { modulo: "CASOS", ruta: "/casos/:rad", componente: CasoDetallePage },
     { modulo: "AUDIENCIAS", ruta: "/audiencias", componente: AudienciasPage },
     { modulo: "HORARIO", ruta: "/horario", componente: HorarioPage },
+    { modulo: "CONVENIO", ruta: "/convenio", componente: ConvenioPage },
+    { modulo: "MICONVENIO", ruta: "/practica-externa", componente: PracticaExternaPage },
 ];
 
 function Inicio() {
