@@ -21,6 +21,7 @@ import CasoDetallePage from "./pages/casos/CasoDetallePage";
 import AudienciasPage from "./pages/audiencias/AudienciasPage";
 import PersonalPage from "./pages/personal/PersonalPage";
 import { EstudiantesPage, ProfesoresPage } from "./pages/personal/EstudiantesPage";
+import ConsultaProcesoPage from "./pages/publico/ConsultaProcesoPage";
 import Accesibilidad from "./components/Accesibilidad";
 import EstadisticasPage from "./pages/estadisticas/EstadisticasPage";
 import CalendarioPage from "./pages/calendario/CalendarioPage";
@@ -67,6 +68,7 @@ contenedor.raizSialeg.render(
             <ConfirmarProvider>
                 <Routes>
                     <Route path="/login" element={<LoginPage />} />
+                    <Route path="/consulta-proceso" element={<ConsultaProcesoPage />} />
                     <Route element={<RootLayout />}>
                         <Route element={<ProtectedRoute />}>
                             <Route element={<AppLayout />}>
