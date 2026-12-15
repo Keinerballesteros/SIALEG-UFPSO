@@ -1,0 +1,37 @@
+{% import 'documentos/_macros.html.twig' as m %}
+{% set T = m.tabla() %}{% set C = m.celda() %}{% set H = m.titulo() %}{% set L = m.etiqueta() %}
+{% set c = cierre %}
+<table style="{{ T }}">
+  <tr><td colspan="4" style="{{ H }}">CONSULTORIO JURÍDICO Y CENTRO DE CONCILIACIÓN UFPSO<br>PLANTILLA DE SOLICITUD DE CIERRE DE CASOS Y PROCESOS</td></tr>
+  <tr><td style="{{ L }} width:15%;">FECHA</td><td style="{{ C }}">{{ fecha }}</td><td style="{{ L }} width:20%;">RAD. INTERNO No.</td><td style="{{ C }}"><b>{{ radicado }}</b></td></tr>
+  <tr><td colspan="4" style="{{ C }}">SEÑOR(A) <b>{{ director.nombre|default('') }}</b><br><b>DIRECTOR(A) DE CONSULTORIO JURÍDICO</b><br><br>
+    Por medio de la presente, previas las actuaciones procesales correspondientes, presento solicitud de archivo del presente proceso, teniendo en cuenta:</td></tr>
+</table>
+<table style="{{ T }}">
+  <tr><td colspan="2" style="{{ H }}">I. INDIVIDUALIZACIÓN DEL CASO</td></tr>
+  <tr><td style="{{ L }}">NOMBRE DEL PRACTICANTE</td><td style="{{ C }}">{{ practicanteCierre }}</td></tr>
+  <tr><td style="{{ L }}">ÁREA</td><td style="{{ C }}">{{ area }}</td></tr>
+  <tr><td style="{{ L }}">NOMBRE DEL USUARIO(A)</td><td style="{{ C }}">{{ usuario }}</td></tr>
+  <tr><td style="{{ L }}">NOMBRE ASESOR(A)</td><td style="{{ C }}">{{ asesor|default('N/A') }}</td></tr>
+  <tr><td colspan="2" style="{{ H }}">II. JUSTIFICACIÓN DE CIERRE DEL CASO O PROCESO (justificar jurídicamente)</td></tr>
+  <tr><td colspan="2" style="{{ C }} text-align:justify;">{{ c.CICA_CONCEPTOPRAC|nl2br }}</td></tr>
+  <tr><td colspan="2" style="{{ H }}">III. NOTIFICACIÓN AL USUARIO(A) DEL CIERRE DEL CASO O PROCESO</td></tr>
+  <tr><td style="{{ L }}">MEDIO UTILIZADO PARA NOTIFICACIÓN</td><td style="{{ C }}">{{ c.CICA_MEDIONOTIFICACION }}</td></tr>
+  <tr><td style="{{ L }}">FECHA DEL AVISO</td><td style="{{ C }}">{{ fechaAviso }}</td></tr>
+  <tr><td style="{{ L }}">HIZO DEVOLUCIÓN DE DOCUMENTOS</td><td style="{{ C }}">Sí {{ m.x(c.CICA_DEVOLUCIONDOCS == 'SI') }} No {{ m.x(c.CICA_DEVOLUCIONDOCS == 'NO') }}</td></tr>
+  <tr><td style="{{ L }}">FECHA DE DEVOLUCIÓN</td><td style="{{ C }}">{{ fechaDevolucion|default('N/A') }}</td></tr>
+  <tr><td colspan="2" style="{{ H }}">IV. DOCUMENTOS DEVUELTOS AL USUARIO(A)<br>(En caso de devolución se debe dejar fotocopia dentro del expediente)</td></tr>
+  <tr><td colspan="2" style="{{ C }}">{% for d in documentosDevueltos %}{{ loop.index }}. {{ d }}<br>{% else %}N/A{% endfor %}</td></tr>
+  <tr><td style="{{ L }}">SI NO SE DEVOLVIERON DOCUMENTOS, EXPLICAR LAS RAZONES</td><td style="{{ C }}">{{ m.v(c.CICA_RAZONESNODEVOLUCION) }}</td></tr>
+  <tr><td colspan="2" style="{{ H }}">V. FIRMA DEL USUARIO(A)</td></tr>
+  <tr><td colspan="2" style="{{ C }}"><i>En los casos en que el usuario(a) no firma, se deja constancia de su manifestación por cualquier medio; si se rehúsa a firmar, se anexa la autorización o notificación del cierre definitivo del proceso.</i>
+    {{ m.firma(firmaUsuario, usuario, 'Usuario(a)', 'C.C. ' ~ documento) }}
+    {% if c.CICA_CONSTANCIAUSUARIO %}<p><b>Constancia:</b> {{ c.CICA_CONSTANCIAUSUARIO }}</p>{% endif %}</td></tr>
+  <tr><td colspan="2" style="{{ H }}">VI. OBSERVACIONES</td></tr>
+  <tr><td colspan="2" style="{{ C }}"><b>ATENCIÓN:</b> Si no se logra comunicación efectiva con el usuario, deberá remitirse por cualquier medio de comunicación autorizado informe sobre el archivo definitivo del caso. Adjuntar prueba.</td></tr>
+  <tr><td colspan="2" style="{{ H }}">VII. APROBACIÓN ASESOR(A) Y DIRECTOR(A)</td></tr>
+  <tr>
+    <td style="{{ C }} width:50%;"><b>ÁREA:</b> {{ area }}<br>{{ m.firma(asesorCierre.firma ?? null, asesorCierre.nombre ?? 'Pendiente de aprobación', 'Asesor(a)', '') }}</td>
+    <td style="{{ C }}">{{ m.firma(director.firma ?? null, director.nombre ?? 'Pendiente de aprobación', 'Director(a)', '') }}</td>
+  </tr>
+</table>

@@ -1,10 +1,11 @@
 import { useState } from 'react'
-import { Navigate } from 'react-router-dom'
+import { Navigate, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../auth/AuthContext'
 import logoSialeg from '../../images/logoSIALEG.png'
 import logoHorizontalUFPSO from '../../images/logoHorizontalUFPSO.png'
 import monumento from '../../images/monumentoUFPSO.jpeg'
 import logoConsultorio from '../../images/logoConsultorio2.png'
+import PieDePagina from '../../components/PieDePagina'
 
 export default function LoginPage() {
   const { usuario, menu, login } = useAuth()
@@ -14,9 +15,10 @@ export default function LoginPage() {
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
   const [aviso, setAviso] = useState('')
+  const navigate = useNavigate()
 
   // Si ya hay sesión, va directo a la primera opción de su menú
-  if (usuario) return <Navigate to={menu[0]?.ruta ?? '/'} replace />
+  if (usuario) return <Navigate to="/" replace />
 
   async function enviar(e) {
     e.preventDefault()
@@ -80,7 +82,7 @@ export default function LoginPage() {
             <div className="flex flex-col gap-8 w-1/4">
               <button
                 type="button"
-                onClick={proximamente}
+                onClick={() => navigate('/consulta-proceso')}
                 className="flex-1 flex items-center justify-center hover:opacity-70 transition text-white font-semibold px-6 py-1 rounded shadow text-center cursor-pointer"
                 style={{ backgroundColor: '#e2001a' }}
               >
@@ -97,9 +99,7 @@ export default function LoginPage() {
           </div>
         </div>
 
-        <footer className="bg-white/10 py-2 text-center text-xs text-gray-700 font-bold">
-          © 2026. Desarrollado por Keiner Ballesteros &amp; Santiago Guevara
-        </footer>
+        <div className="mt-10"><PieDePagina /></div>
       </div>
 
       {/* ── Columna derecha: inicio de sesión ── */}

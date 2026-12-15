@@ -7,3 +7,6 @@
 /var/
 /vendor/
 ###< symfony/framework-bundle ###
+
+# Documentación local (no se sube)
+/docs/

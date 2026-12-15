@@ -1,1 +1,59 @@
 @import "tailwindcss";
+
+/* Paleta institucional de SIALEG (la misma del login y el perfil) */
+@theme {
+  --color-sialeg: #e2001a;
+  --color-sialeg-oscuro: #b3122a;
+  --color-fondo: #f7f7f7;
+}
+
+/* Barras de desplazamiento discretas en tablas y menús */
+.scroll-fino::-webkit-scrollbar { width: 8px; height: 8px; }
+.scroll-fino::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 9999px; }
+
+/* Se desplaza con la rueda o el dedo, pero sin mostrar una segunda barra junto a la de la página */
+.sin-barra { scrollbar-width: none; }
+.sin-barra::-webkit-scrollbar { display: none; }
+/* Si los módulos no caben, un degradado abajo indica que hay más */
+.menu-lateral { mask-image: linear-gradient(to bottom, #000 calc(100% - 1.5rem), transparent); }
+.menu-lateral:not(.desborda) { mask-image: none; }
+
+/* El canvas de firma no debe desplazar la página en pantallas táctiles */
+.firma-canvas { touch-action: none; }
+
+/* ---------- Menú de accesibilidad (components/Accesibilidad.jsx) ---------- */
+/* Modo oscuro: se invierte la página y se vuelven a invertir las imágenes y firmas para que se vean normales */
+html.a11y-oscuro { background: #ffffff; }
+html.a11y-oscuro img,
+html.a11y-oscuro video,
+html.a11y-oscuro canvas,
+html.a11y-oscuro [style*="background-image"] { filter: invert(1) hue-rotate(180deg); }
+/* El rojo institucional (encabezado, botones) y el panel de accesibilidad conservan su color real */
+html.a11y-oscuro :is(.bg-sialeg, [style*="rgb(226, 0, 26)"], [style*="#e2001a"], .a11y-color-real) { filter: invert(1) hue-rotate(180deg); }
+html.a11y-oscuro :is(.bg-sialeg, [style*="rgb(226, 0, 26)"], [style*="#e2001a"], .a11y-color-real) :is(img, canvas, video) { filter: none; }
+
+html.a11y-enlaces a,
+html.a11y-enlaces button { outline: 2px dashed #e2001a !important; outline-offset: 2px; text-decoration: underline !important; }
+
+html.a11y-fuente body,
+html.a11y-fuente body * { font-family: Verdana, Tahoma, "Segoe UI", sans-serif !important; }
+
+html.a11y-interlineado body * { line-height: 1.9 !important; }
+html.a11y-letras body * { letter-spacing: 0.12em !important; word-spacing: 0.16em !important; }
+
+html.a11y-cursor,
+html.a11y-cursor * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 24 24'%3E%3Cpath d='M4 2l14 9-6 1.5L9 19z' fill='%23000' stroke='%23fff' stroke-width='1.5'/%3E%3C/svg%3E") 4 2, auto !important;
+}
+
+html.a11y-sin-animacion *,
+html.a11y-sin-animacion *::before,
+html.a11y-sin-animacion *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+
+html.a11y-sin-imagenes img { visibility: hidden !important; }
+html.a11y-sin-imagenes [style*="background-image"] { background-image: none !important; }
+
+/* Foco visible para quien navega con el teclado (rojo institucional) */
+:focus-visible { outline: 2px solid #e2001a; outline-offset: 2px; }
+/* Las cajas de texto ya marcan el foco con su anillo rojo (focus:ring-sialeg): sin contorno adicional */
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline: none; }

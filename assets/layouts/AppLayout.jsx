@@ -1,38 +1,27 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
+import { Icono } from '../components/ui'
 
-// Trazos SVG de los iconos. Las claves coinciden con MODU_ICONCARACTER de TVM_MODULO.
-const ICONOS = {
-  user: 'M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z',
-  chart: 'M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z',
-  plus: 'M12 4v16m8-8H4',
-  users: 'M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z',
-  search: 'M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z',
-  mic: 'M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z',
-  folder: 'M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z',
-  calendar: 'M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z',
-  handshake: 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z',
-  salir: 'M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1',
-  menu: 'M4 6h16M4 12h16M4 18h16',
-  cerrar: 'M6 18L18 6M6 6l12 12',
-}
-
-function Icono({ nombre }) {
-  const trazos = [].concat(ICONOS[nombre] ?? ICONOS.folder)
-  return (
-    <svg className="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      {trazos.map((d, i) => (
-        <path key={i} strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d={d} />
-      ))}
-    </svg>
-  )
-}
+// Los iconos del menú vienen de MODU_ICONCARACTER (TVM_MODULO) y se dibujan con components/ui.jsx
 
 export default function AppLayout() {
   const { menu, logout } = useAuth()
   const navigate = useNavigate()
   const [abierto, setAbierto] = useState(false)   // solo afecta a móviles
+  const lista = useRef(null)
+  const [desborda, setDesborda] = useState(false)  // quedan módulos por debajo (se muestra el degradado)
+
+  useEffect(() => {
+    const n = lista.current
+    if (!n) return
+    const medir = () => setDesborda(n.scrollTop + n.clientHeight < n.scrollHeight - 2)
+    medir()
+    const ro = new ResizeObserver(medir)
+    ro.observe(n)
+    n.addEventListener('scroll', medir, { passive: true })
+    return () => { ro.disconnect(); n.removeEventListener('scroll', medir) }
+  }, [menu])
 
   async function salir() {
     await logout()
@@ -53,42 +42,38 @@ export default function AppLayout() {
         style={{ backgroundColor: '#e2001a' }}
         aria-label="Abrir menú"
       >
-        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d={ICONOS.menu} />
-        </svg>
+        <Icono nombre="menu" className="w-6 h-6" />
       </button>
 
       {/* Mismo ancho (w-64) que la imagen de la derecha del header */}
       <aside
-            className={`fixed top-0 bottom-0 right-0 md:top-[72px] z-50 w-64 bg-white shadow-lg overflow-y-auto flex flex-col
+        className={`fixed top-0 bottom-0 right-0 md:top-[72px] z-50 w-64 bg-white shadow-lg overflow-hidden flex flex-col
             transform transition-transform duration-300 ease-in-out
             ${abierto ? 'translate-x-0' : 'translate-x-full'}
             md:translate-x-0`}
-    >
-        <div className="p-4 flex flex-col flex-1">
+      >
+        {/* Solo la lista de módulos se desplaza (sin barra visible) y "Cerrar sesión" queda siempre abajo */}
+        <div className="p-4 flex flex-col flex-1 min-h-0">
           {/* Título centrado; el botón de cerrar solo aparece en móvil */}
-          <div className="relative mb-6">
-            <h2 className="text-xl font-bold text-gray-800 text-center">MENÚ</h2>
+          <div className="relative mb-4 [@media(max-height:760px)]:mb-2 md:[@media(max-height:600px)]:hidden shrink-0">
+            <h2 className="text-xl [@media(max-height:760px)]:text-lg font-bold text-gray-800 text-center">MENÚ</h2>
             <button
               onClick={() => setAbierto(false)}
               className="md:hidden absolute right-0 top-0 text-gray-600 hover:text-gray-800 cursor-pointer"
               aria-label="Cerrar menú"
             >
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d={ICONOS.cerrar} />
-              </svg>
+              <Icono nombre="cerrar" className="w-6 h-6" />
             </button>
           </div>
 
-          <nav className="space-y-2">
+          <nav ref={lista} className={`menu-lateral flex-1 min-h-0 overflow-y-auto sin-barra space-y-1 -mx-1 px-1 ${desborda ? 'desborda' : ''}`}>
             {menu.map(m => (
               <NavLink
                 key={m.id}
                 to={m.ruta}
-                end
                 onClick={() => setAbierto(false)}
                 className={({ isActive }) =>
-                  'flex items-center space-x-3 px-4 py-3 rounded-lg transition-colors ' +
+                  'flex items-center space-x-3 px-4 py-2.5 [@media(max-height:760px)]:py-2 [@media(max-height:640px)]:py-1.5 rounded-lg transition-colors ' +
                   (isActive
                     ? 'bg-red-100 text-red-700 font-semibold'
                     : 'text-gray-700 hover:bg-gray-100')
@@ -103,7 +88,7 @@ export default function AppLayout() {
           {/* mt-auto lo empuja al fondo del menú */}
           <button
             onClick={salir}
-            className="mt-auto w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-700 hover:bg-gray-100 transition-colors border-t border-gray-200 cursor-pointer"
+            className="shrink-0 mt-2 w-full flex items-center space-x-3 px-4 py-2.5 [@media(max-height:640px)]:py-1.5 rounded-lg text-gray-700 hover:bg-gray-100 transition-colors border-t border-gray-200 cursor-pointer"
           >
             <Icono nombre="salir" />
             <span>Cerrar Sesión</span>
@@ -111,7 +96,7 @@ export default function AppLayout() {
         </div>
       </aside>
 
-      <main className="flex-1 p-6 bg-[#f7f7f7]">
+      <main className="flex-1 min-w-0 p-4 sm:p-6 bg-[#f7f7f7] md:mr-64">
         <Outlet />
       </main>
     </div>

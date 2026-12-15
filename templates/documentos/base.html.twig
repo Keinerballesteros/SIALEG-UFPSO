@@ -1,0 +1,40 @@
+{#
+  Base de los documentos del consultorio. Los estilos van en línea para que sirvan igual en PDF (Dompdf) y en Word (PhpWord).
+  En PDF el encabezado y el pie institucionales se repiten en todas las páginas; en Word se agregan como encabezado/pie de la sección.
+#}
+{% import 'documentos/_macros.html.twig' as m %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>{% block titulo %}Documento SIALEG{% endblock %}</title>
+{% if formato == 'pdf' %}
+<style>
+  @page { margin: 3.4cm 1.7cm 3cm 1.7cm; }
+  body { font-family: Helvetica, Arial, sans-serif; font-size: 9.5pt; color: #000; }
+  #encabezado { position: fixed; top: -3.1cm; left: -1.2cm; right: -1.2cm; height: 2.9cm; }
+  #encabezado img { width: 100%; }
+  #pie { position: fixed; bottom: -2.8cm; left: -0.6cm; right: -0.6cm; height: 2.6cm; text-align: center; }
+  #pie img { width: 15.75cm; height: 2.6cm; }
+  table { page-break-inside: auto; }
+  tr { page-break-inside: avoid; }
+  .salto { page-break-after: always; }
+  {% if portada %}
+  /* La portada ocupa toda la primera hoja: sin márgenes (el encabezado y el pie quedan por fuera de la hoja) */
+  @page :first { margin: 0; }
+  {% endif %}
+  .portada { position: relative; width: 21.59cm; height: 27.9cm; overflow: hidden; page-break-after: always; }
+  .portada img { position: absolute; top: 0; left: 0; width: 21.59cm; height: 27.94cm; }
+  .portada-texto { position: absolute; top: 20.1cm; left: 3cm; width: 15.59cm; text-align: center; color: #b3122a; background: #ffffff; padding: 4px 0; }
+  .acta-derechos { font-size: 8.5pt; }
+</style>
+{% endif %}
+</head>
+<body>
+{% if formato == 'pdf' %}
+  <div id="encabezado"><img src="{{ encabezado }}" alt=""></div>
+  <div id="pie"><img src="{{ pie }}" alt=""></div>
+{% endif %}
+{% block contenido %}{% endblock %}
+</body>
+</html>

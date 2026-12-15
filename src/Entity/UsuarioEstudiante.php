@@ -36,13 +36,13 @@ class UsuarioEstudiante
     public ?string $nombre2 = null;
 
     #[ORM\Column(name: 'UECP_CELULAR', type: 'string', length: 15, nullable: true)]
-    public ?string $semestrecurs = null;
+    public ?string $celular = null;
 
     #[ORM\Column(name: 'UECP_EMAIL', type: 'string', length: 320)]
     public string $email;
 
     #[ORM\Column(name: 'UECP_SEMESTRECURS', type: 'string', length: 15, nullable: true)]
-    public ?string $celular = null;
+    public ?string $semestrecurs = null;
 
     #[ORM\ManyToOne(targetEntity: Rol::class)]
     #[ORM\JoinColumn(name: 'ROL_ID', referencedColumnName: 'ROL_ID', nullable: false)]
